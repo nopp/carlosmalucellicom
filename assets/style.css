@@ -253,7 +253,9 @@ body {
 
 .homelab-card {
   position: relative;
-  width: min(520px, 100%);
+  width: min(480px, 100%);
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
   padding: 22px 22px 24px;
   background: #101010;
   border: 1px solid #2a2a2a;
@@ -290,14 +292,16 @@ body {
 }
 
 .homelab-photo {
-  display: grid;
-  place-items: center;
-  min-height: 280px;
-  border: 1px dashed #333;
   border-radius: 8px;
+  overflow: hidden;
   background: #0a0a0a;
-  color: var(--muted);
-  text-align: center;
+  line-height: 0;
+}
+
+.homelab-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 @media (max-width: 640px) {
@@ -317,8 +321,6 @@ body {
     max-width: calc(100% - 210px);
     font-size: 12px;
   }
-
-  .homelab-photo { min-height: 220px; }
 
   .wm-btn { width: 24px; height: 24px; }
   .wm-btn svg { width: 13px; height: 13px; }
